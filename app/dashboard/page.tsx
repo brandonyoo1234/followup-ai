@@ -10,7 +10,7 @@ export default async function DashboardPage() {
     <div>
       <header className="flex h-14 items-center justify-between border-b border-line px-8">
         <h1 className="mono text-sm font-semibold tracking-tight">
-          command center
+          Command center
         </h1>
         <span className="badge text-ink-muted">// live pipeline</span>
       </header>

@@ -27,7 +27,7 @@ export function CommandCenter({ meetings }: { meetings: MeetingDetail[] }) {
         {meetings.length === 0 ? (
           <div className="flex flex-1 items-center justify-center p-6">
             <span className="mono text-sm text-ink-muted cursor-blink">
-              // no meetings synced yet
+              // No meetings synced yet
             </span>
           </div>
         ) : (
@@ -72,7 +72,7 @@ export function CommandCenter({ meetings }: { meetings: MeetingDetail[] }) {
         {!selected ? (
           <div className="flex h-full items-center justify-center">
             <span className="mono text-sm text-ink-muted cursor-blink">
-              // select a meeting
+              // Select a meeting
             </span>
           </div>
         ) : (
@@ -137,7 +137,7 @@ function Detail({ meeting }: { meeting: MeetingDetail }) {
         <div className="px-8 py-16 text-center">
           <span className="mono text-sm text-warn">
             <span className="mr-2 inline-block h-1.5 w-1.5 animate-pulse-dot rounded-full bg-warn align-middle" />
-            // extracting structured data…
+            // Extracting structured data…
           </span>
         </div>
       ) : (

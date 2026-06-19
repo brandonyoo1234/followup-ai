@@ -6,8 +6,8 @@ import { cn } from "@/lib/utils";
 import type { Plan } from "@/lib/types";
 
 const NAV = [
-  { href: "/dashboard", label: "meetings" },
-  { href: "/settings", label: "integrations" },
+  { href: "/dashboard", label: "Meetings" },
+  { href: "/settings", label: "Integrations" },
 ];
 
 export function Sidebar({ email, plan }: { email: string; plan: Plan }) {
@@ -59,7 +59,7 @@ export function Sidebar({ email, plan }: { email: string; plan: Plan }) {
             type="submit"
             className="mono text-xs text-ink-muted transition-colors hover:text-danger"
           >
-            sign out →
+            Sign out →
           </button>
         </form>
       </div>

@@ -6,11 +6,11 @@ import { PLANS } from "@/lib/config";
 import { cn } from "@/lib/utils";
 
 const PIPELINE = [
-  "call ends",
-  "webhook fires",
-  "transcribe",
-  "extract",
-  "sync to CRM",
+  "Call ends",
+  "Webhook fires",
+  "Transcribe",
+  "Extract",
+  "Sync to CRM",
 ];
 
 const FEATURES = [
@@ -47,13 +47,13 @@ export default function LandingPage() {
           </Link>
           <div className="flex items-center gap-1">
             <Button asChild variant="ghost" size="sm">
-              <a href="#pricing">pricing</a>
+              <a href="#pricing">Pricing</a>
             </Button>
             <Button asChild variant="ghost" size="sm">
-              <Link href="/auth">sign in</Link>
+              <Link href="/auth">Sign in</Link>
             </Button>
             <Button asChild variant="accent" size="sm">
-              <Link href="/auth">get started</Link>
+              <Link href="/auth">Get started</Link>
             </Button>
           </div>
         </div>
@@ -87,7 +87,7 @@ export default function LandingPage() {
               </Button>
             </div>
             <p className="mono mt-4 text-xs text-ink-muted">
-              no credit card · connects in under 2 minutes
+              No credit card · connects in under 2 minutes
             </p>
           </FadeUp>
 
@@ -195,7 +195,7 @@ export default function LandingPage() {
                     className="mt-7"
                   >
                     <a href={`/api/billing/checkout?plan=${plan.id}`}>
-                      Choose {plan.name.toLowerCase()}
+                      Choose {plan.name.charAt(0) + plan.name.slice(1).toLowerCase()}
                     </a>
                   </Button>
                 </div>
@@ -213,10 +213,10 @@ export default function LandingPage() {
           </span>
           <div className="flex items-center gap-5">
             <Link href="/terms" className="mono text-xs text-ink-muted hover:text-ink">
-              terms
+              Terms
             </Link>
             <Link href="/privacy" className="mono text-xs text-ink-muted hover:text-ink">
-              privacy
+              Privacy
             </Link>
             <span className="mono text-xs text-ink-muted">
               © {new Date().getFullYear()} Followup.ai

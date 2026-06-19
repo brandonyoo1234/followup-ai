@@ -3,7 +3,7 @@ export default function DashboardLoading() {
     <div>
       <header className="flex h-14 items-center justify-between border-b border-line px-8">
         <h1 className="mono text-sm font-semibold tracking-tight">
-          command center
+          Command center
         </h1>
         <span className="badge text-ink-muted">// loading</span>
       </header>

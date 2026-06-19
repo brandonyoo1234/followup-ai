@@ -59,11 +59,11 @@ export function IntegrationCard({
 
       {isConnected ? (
         <Button variant="danger" size="sm" onClick={disconnect} disabled={busy}>
-          {busy ? "…" : "disconnect"}
+          {busy ? "…" : "Disconnect"}
         </Button>
       ) : (
         <Button asChild variant="accent" size="sm">
-          <a href={`/api/integrations/${provider}/connect`}>connect</a>
+          <a href={`/api/integrations/${provider}/connect`}>Connect</a>
         </Button>
       )}
     </div>

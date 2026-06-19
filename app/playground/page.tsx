@@ -86,7 +86,7 @@ export default function PlaygroundPage() {
             onClick={run}
             disabled={loading}
           >
-            {loading ? "extracting…" : "▸ run extraction"}
+            {loading ? "Extracting…" : "▸ Run extraction"}
           </Button>
         </div>
 
@@ -102,13 +102,13 @@ export default function PlaygroundPage() {
           <div className="mt-2 h-[420px] overflow-y-auto rounded-md border border-line bg-surface p-4">
             {!result && !err && !loading && (
               <span className="mono text-sm text-ink-muted cursor-blink">
-                // results will appear here
+                // Results will appear here
               </span>
             )}
             {loading && (
               <span className="mono text-sm text-warn">
                 <span className="mr-2 inline-block h-1.5 w-1.5 animate-pulse-dot rounded-full bg-warn align-middle" />
-                claude is reading the call…
+                Claude is reading the call…
               </span>
             )}
             {err && <span className="mono text-sm text-danger">// {err}</span>}

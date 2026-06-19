@@ -19,7 +19,7 @@ function ConnectButton({ href, label }: { href: string; label: string }) {
         </span>
         <span className="text-sm font-medium">{label}</span>
       </span>
-      <span className="mono text-xs text-accent">connect →</span>
+      <span className="mono text-xs text-accent">Connect →</span>
     </a>
   );
 }
@@ -97,13 +97,13 @@ export function Wizard() {
                   onClick={() => setStep(1)}
                   className="mono text-xs text-ink-muted hover:text-ink"
                 >
-                  ← back
+                  ← Back
                 </button>
                 <button
                   onClick={() => setStep(3)}
                   className="mono text-xs text-ink-secondary hover:text-ink"
                 >
-                  skip for now →
+                  Skip for now →
                 </button>
               </div>
             </div>
@@ -130,14 +130,14 @@ export function Wizard() {
                   onClick={() => setStep(2)}
                   className="mono text-xs text-ink-muted hover:text-ink"
                 >
-                  ← back
+                  ← Back
                 </button>
                 <Button
                   variant="ghost"
                   size="sm"
                   onClick={() => router.push("/dashboard")}
                 >
-                  finish later →
+                  Finish later →
                 </Button>
               </div>
             </div>

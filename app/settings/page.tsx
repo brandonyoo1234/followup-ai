@@ -30,7 +30,7 @@ export default async function SettingsPage() {
   return (
     <div>
       <header className="flex h-14 items-center justify-between border-b border-line px-8">
-        <h1 className="mono text-sm font-semibold tracking-tight">integrations</h1>
+        <h1 className="mono text-sm font-semibold tracking-tight">Integrations</h1>
         <span className="badge text-ink-muted">// connections</span>
       </header>
 
@@ -70,7 +70,7 @@ export default async function SettingsPage() {
               href="/#pricing"
               className="mono text-xs text-accent transition-opacity hover:opacity-80"
             >
-              manage plan →
+              Manage plan →
             </a>
           </div>
         </section>

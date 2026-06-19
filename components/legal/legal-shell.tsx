@@ -21,7 +21,7 @@ export function LegalShell({
             href="/"
             className="mono text-xs text-ink-secondary transition-colors hover:text-ink"
           >
-            ← back home
+            ← Back home
           </Link>
         </div>
       </nav>
@@ -43,10 +43,10 @@ export function LegalShell({
           </span>
           <div className="flex gap-4">
             <Link href="/terms" className="mono text-xs text-ink-muted hover:text-ink">
-              terms
+              Terms
             </Link>
             <Link href="/privacy" className="mono text-xs text-ink-muted hover:text-ink">
-              privacy
+              Privacy
             </Link>
           </div>
         </div>

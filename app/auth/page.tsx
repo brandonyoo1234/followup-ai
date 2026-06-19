@@ -57,7 +57,7 @@ export default function AuthPage() {
 
         <div className="rounded-md border border-line bg-surface p-8">
           <h1 className="mono text-lg font-semibold tracking-tight">
-            sign in
+            Sign in
           </h1>
           <p className="mt-1 text-sm text-ink-secondary">
             Start logging every call automatically.
@@ -86,7 +86,7 @@ export default function AuthPage() {
                   className="w-full"
                   disabled={loading}
                 >
-                  {loading ? "sending…" : "Send magic link"}
+                  {loading ? "Sending…" : "Send magic link"}
                 </Button>
               </form>
 
@@ -125,7 +125,7 @@ export default function AuthPage() {
             <p className="mono mt-6 border-t border-line pt-4 text-xs text-ink-muted">
               {"// demo mode: Supabase not connected. "}
               <Link href="/dashboard" className="text-accent hover:underline">
-                browse the dashboard →
+                Browse the dashboard →
               </Link>
             </p>
           )}

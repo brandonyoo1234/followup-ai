@@ -84,6 +84,8 @@ export async function processMeeting({
       .eq("user_id", userId)
       .eq("provider", "hubspot")
       .maybeSingle();
+    const hubspotConnected =
+      Boolean(hubspot) || Boolean(process.env.HUBSPOT_PRIVATE_APP_TOKEN);
 
     // Always record the sync attempt (status before + after).
     const { data: syncRow } = await admin
@@ -92,7 +94,7 @@ export async function processMeeting({
       .select("id")
       .single();
 
-    if (!hubspot) {
+    if (!hubspotConnected) {
       // No CRM connected — extraction is done, mark synced without a push.
       await admin
         .from("syncs")

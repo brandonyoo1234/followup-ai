@@ -101,6 +101,8 @@ export async function getAccountState(): Promise<AccountState> {
   for (const row of integrations ?? []) {
     connected[(row as { provider: IntegrationProvider }).provider] = true;
   }
+  // Private-app mode counts as connected even without an OAuth row.
+  if (process.env.HUBSPOT_PRIVATE_APP_TOKEN) connected.hubspot = true;
 
   return {
     email: profile?.email ?? user.email ?? "",

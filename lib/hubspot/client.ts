@@ -81,6 +81,12 @@ async function refreshAccessToken(refreshToken: string): Promise<TokenResponse> 
  * expired (or within 60s of expiry) and persisting the new token.
  */
 export async function getValidAccessToken(userId: string): Promise<string> {
+  // Single-account mode: a Private App token (env) is used directly, bypassing
+  // OAuth + refresh — the simplest path for self-hosting / MVP. Multi-tenant
+  // deployments leave this unset and fall through to per-user OAuth tokens.
+  const privateToken = process.env.HUBSPOT_PRIVATE_APP_TOKEN;
+  if (privateToken) return privateToken;
+
   const admin = createAdminClient();
   const { data, error } = await admin
     .from("integrations")

@@ -87,7 +87,7 @@ setup:
 | Supabase schema + RLS + storage | ✅ migration ready to apply |
 | Auth (magic link + Google) | ✅ needs Supabase project + Google provider enabled in Supabase |
 | Zoom webhook + recording fetch | ✅ needs Zoom app + `ZOOM_*` env + webhook URL registered |
-| HubSpot OAuth + push | ✅ needs HubSpot app + `HUBSPOT_*` env |
+| HubSpot push | ✅ Private App token (single account) **or** public OAuth app (multi-tenant) |
 | Lemon Squeezy billing | ✅ needs LS store + webhook + `LEMON_SQUEEZY_*` env |
 | Google Meet capture | ⚠️ scaffolded; needs `GOOGLE_*` + Workspace Events Pub/Sub setup |
 

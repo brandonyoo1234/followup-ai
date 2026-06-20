@@ -13,14 +13,22 @@ function getClient(): AssemblyAI {
 }
 
 /**
- * Guard: confirm a remote audio file is within the size cap before we pay
- * to transcribe it. Returns the byte size, or throws if too large/unknown.
+ * Cost guard: reject an audio file that reports a size over the cap before we
+ * pay to transcribe it. Returns the byte size (0 if unknown).
+ *
+ * Some providers (e.g. Zoom download URLs) don't answer HEAD or omit
+ * Content-Length. We don't hard-fail on an unknown size — that would block
+ * every such recording — we just proceed; AssemblyAI enforces its own limits.
+ * When a size IS reported, the cap is enforced strictly.
  */
 export async function assertAudioWithinLimit(audioUrl: string): Promise<number> {
-  const head = await fetch(audioUrl, { method: "HEAD" });
-  if (!head.ok) throw new Error(`Could not HEAD audio (${head.status})`);
-  const len = Number(head.headers.get("content-length") ?? "0");
-  if (!len) throw new Error("Audio file size unknown — refusing to transcribe");
+  let len = 0;
+  try {
+    const head = await fetch(audioUrl, { method: "HEAD" });
+    if (head.ok) len = Number(head.headers.get("content-length") ?? "0");
+  } catch {
+    /* HEAD unsupported — fall through and let AssemblyAI handle ingestion */
+  }
   if (len > MAX_FILE_BYTES) {
     throw new Error(`Audio file ${len} bytes exceeds 500MB cap`);
   }

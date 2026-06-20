@@ -1,10 +1,12 @@
 import { NextResponse } from "next/server";
+import { waitUntil } from "@vercel/functions";
 import { processMeeting } from "@/lib/pipeline/process-meeting";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { logError } from "@/lib/logger";
 import { enforce } from "@/lib/ratelimit";
 
 export const runtime = "nodejs";
+export const maxDuration = 60;
 
 /**
  * Google Meet support (via Google Workspace Events API / Pub/Sub push).
@@ -46,11 +48,13 @@ export async function POST(req: Request) {
   const recordingUrl: string | undefined = decoded?.recording?.driveDestination?.exportUri;
 
   if (conferenceId && recordingUrl && ownerEmail) {
-    void handleMeetRecording(conferenceId, ownerEmail, recordingUrl).catch((err) =>
-      logError(
-        "webhook.meet",
-        err instanceof Error ? err.message : "async handler failed",
-        { conferenceId },
+    waitUntil(
+      handleMeetRecording(conferenceId, ownerEmail, recordingUrl).catch((err) =>
+        logError(
+          "webhook.meet",
+          err instanceof Error ? err.message : "async handler failed",
+          { conferenceId },
+        ),
       ),
     );
   }

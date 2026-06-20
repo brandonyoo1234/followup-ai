@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { waitUntil } from "@vercel/functions";
 import {
   verifyZoomSignature,
   buildZoomUrlValidationResponse,
@@ -11,6 +12,10 @@ import { enforce } from "@/lib/ratelimit";
 
 // crypto + service-role usage → must run on Node, not edge.
 export const runtime = "nodejs";
+// Keep the function alive long enough to transcribe + extract + sync a short
+// call. (Hobby caps at 60s; Pro can raise this. Long calls should move to the
+// AssemblyAI webhook flow so duration stops mattering — see README.)
+export const maxDuration = 60;
 
 interface ZoomObject {
   id: string;
@@ -62,14 +67,15 @@ export async function POST(req: Request) {
   const obj = body.payload?.object;
 
   if (isProcessable && obj?.uuid) {
-    // Return 200 immediately; do the heavy lifting after the response.
-    // NOTE: On Vercel, wrap this in `waitUntil(...)` (or push to a queue /
-    // Supabase cron) so the function isn't killed before processing finishes.
-    void handleZoomRecording(body, obj).catch((err) =>
-      logError(
-        "webhook.zoom",
-        err instanceof Error ? err.message : "async handler failed",
-        { event: body.event, uuid: obj.uuid },
+    // Acknowledge fast, but register the background work with waitUntil so the
+    // serverless function isn't frozen/killed before processing finishes.
+    waitUntil(
+      handleZoomRecording(body, obj).catch((err) =>
+        logError(
+          "webhook.zoom",
+          err instanceof Error ? err.message : "async handler failed",
+          { event: body.event, uuid: obj.uuid },
+        ),
       ),
     );
   }

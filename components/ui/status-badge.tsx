@@ -18,7 +18,7 @@ const ACTIVE: MeetingStatus[] = [
 ];
 
 function toneFor(status: MeetingStatus): string {
-  if (status === "synced") return "text-accent";
+  if (status === "synced") return "text-success";
   if (status === "failed") return "text-danger";
   return "text-warn";
 }
@@ -37,7 +37,7 @@ export function StatusBadge({
       <span
         className={cn(
           "inline-block h-1.5 w-1.5 rounded-full",
-          status === "synced" && "bg-accent",
+          status === "synced" && "bg-success",
           status === "failed" && "bg-danger",
           active && "bg-warn animate-pulse-dot",
         )}
@@ -56,7 +56,7 @@ const SYNC_LABEL: Record<SyncStatus, string> = {
 export function SyncBadge({ status }: { status: SyncStatus }) {
   const tone =
     status === "synced"
-      ? "text-accent"
+      ? "text-success"
       : status === "failed"
         ? "text-danger"
         : "text-warn";

@@ -114,43 +114,54 @@ export default function LandingPage() {
 
       {/* ── Hero ────────────────────────────────────────── */}
       <section className="relative overflow-hidden border-b border-line">
+        <div className="glow-gold pointer-events-none absolute inset-0" aria-hidden />
         <div
           className="grid-bg grid-drift mask-fade pointer-events-none absolute inset-0"
           aria-hidden
         />
         <div className="relative mx-auto max-w-6xl px-6 pb-20 pt-16 md:pt-24">
           <div className="grid items-center gap-12 lg:grid-cols-2">
-            <FadeUp>
-              <span className="badge inline-flex items-center gap-2 rounded-full border border-line bg-surface/60 px-3 py-1 text-ink-secondary">
-                <span className="inline-block h-1.5 w-1.5 animate-pulse-dot rounded-full bg-accent" />
-                meeting-to-CRM, on autopilot
-              </span>
-              <h1 className="mono mt-5 text-4xl font-bold leading-[1.05] tracking-tighter text-ink md:text-5xl lg:text-6xl">
-                Every call.
-                <br />
-                Logged.
-                <br />
-                <span className="text-accent">Automatically.</span>
-              </h1>
-              <p className="mt-6 max-w-md text-base leading-relaxed text-ink-secondary">
-                Followup.ai transcribes your sales calls, extracts the structured
-                data that matters, and pushes it straight to HubSpot. No notes. No
-                copy-paste. No deal slipping through.
-              </p>
-              <div className="mt-8 flex flex-wrap items-center gap-3">
-                <Button asChild variant="accent" size="lg">
-                  <Link href="/auth">Start syncing free</Link>
-                </Button>
-                <Button asChild variant="outline" size="lg">
-                  <a href="#how">See how it works</a>
-                </Button>
-              </div>
-              <p className="mono mt-4 text-xs text-ink-muted">
-                No credit card · connects in under 2 minutes
-              </p>
-            </FadeUp>
+            <div>
+              <FadeUp>
+                <span className="eyebrow inline-flex items-center gap-2 rounded-full border border-line bg-surface/60 px-3 py-1 text-ink-secondary">
+                  <span className="inline-block h-1.5 w-1.5 animate-pulse-dot rounded-full bg-accent" />
+                  meeting-to-CRM, on autopilot
+                </span>
+              </FadeUp>
+              <FadeUp delay={0.06}>
+                <h1 className="display mt-6 text-5xl leading-[0.98] text-ink md:text-6xl lg:text-[4.6rem]">
+                  Every call.
+                  <br />
+                  Logged.
+                  <br />
+                  <span className="italic text-accent">Automatically.</span>
+                </h1>
+              </FadeUp>
+              <FadeUp delay={0.12}>
+                <p className="mt-7 max-w-md text-base leading-relaxed text-ink-secondary">
+                  Followup.ai transcribes your sales calls, extracts the
+                  structured data that matters, and pushes it straight to HubSpot.
+                  No notes. No copy-paste. No deal slipping through.
+                </p>
+              </FadeUp>
+              <FadeUp delay={0.18}>
+                <div className="mt-8 flex flex-wrap items-center gap-3">
+                  <Button asChild variant="accent" size="lg">
+                    <Link href="/auth">Start syncing free</Link>
+                  </Button>
+                  <Button asChild variant="outline" size="lg">
+                    <a href="#how">See how it works</a>
+                  </Button>
+                </div>
+              </FadeUp>
+              <FadeUp delay={0.24}>
+                <p className="mono mt-5 text-xs text-ink-muted">
+                  No credit card · connects in under 2 minutes
+                </p>
+              </FadeUp>
+            </div>
 
-            <FadeUp delay={0.08}>
+            <FadeUp delay={0.1}>
               <LiveTerminal />
             </FadeUp>
           </div>
@@ -162,10 +173,10 @@ export default function LandingPage() {
         <div className="mx-auto grid max-w-6xl grid-cols-2 divide-line md:grid-cols-4 md:divide-x">
           {METRICS.map((m) => (
             <div key={m.k} className="px-6 py-8">
-              <p className="mono text-3xl font-bold tracking-tight text-accent">
+              <p className="display text-4xl text-accent md:text-[2.75rem]">
                 {m.v}
               </p>
-              <p className="mt-1.5 text-xs leading-relaxed text-ink-secondary">
+              <p className="mt-2 text-xs leading-relaxed text-ink-secondary">
                 {m.k}
               </p>
             </div>
@@ -193,7 +204,7 @@ export default function LandingPage() {
       {/* ── Features ────────────────────────────────────── */}
       <section className="mx-auto max-w-6xl px-6 py-24">
         <RevealOnScroll>
-          <h2 className="mono text-2xl font-semibold tracking-tighter md:text-3xl">
+          <h2 className="display text-3xl tracking-tight md:text-4xl">
             Built like a tool, not a toy.
           </h2>
           <p className="mt-3 max-w-lg text-ink-secondary">
@@ -222,7 +233,7 @@ export default function LandingPage() {
       <section className="border-y border-line bg-surface/40">
         <div className="mx-auto max-w-6xl px-6 py-24">
           <RevealOnScroll>
-            <h2 className="mono text-2xl font-semibold tracking-tighter md:text-3xl">
+            <h2 className="display text-3xl tracking-tight md:text-4xl">
               Two ways to run a pipeline.
             </h2>
             <p className="mt-3 max-w-lg text-ink-secondary">
@@ -248,7 +259,7 @@ export default function LandingPage() {
               </div>
             </RevealOnScroll>
             <RevealOnScroll delay={0.06}>
-              <div className="h-full rounded-md border border-accent bg-background p-7 shadow-[0_0_60px_-20px_rgba(0,255,136,0.25)]">
+              <div className="h-full rounded-md border border-accent bg-background p-7 shadow-[0_0_60px_-20px_rgba(244,182,62,0.3)]">
                 <span className="badge text-accent">// with followup.ai</span>
                 <ul className="mt-5 space-y-3">
                   {NEW_WAY.map((item) => (
@@ -271,7 +282,7 @@ export default function LandingPage() {
       <section id="pricing" className="border-b border-line">
         <div className="mx-auto max-w-6xl px-6 py-24">
           <RevealOnScroll>
-            <h2 className="mono text-2xl font-semibold tracking-tighter md:text-3xl">
+            <h2 className="display text-3xl tracking-tight md:text-4xl">
               Pricing
             </h2>
             <p className="mt-3 text-ink-secondary">
@@ -285,7 +296,7 @@ export default function LandingPage() {
                   className={cn(
                     "flex h-full flex-col rounded-md border bg-background p-7",
                     plan.recommended
-                      ? "border-accent shadow-[0_0_60px_-20px_rgba(0,255,136,0.25)]"
+                      ? "border-accent shadow-[0_0_60px_-20px_rgba(244,182,62,0.3)]"
                       : "border-line",
                   )}
                 >
@@ -336,7 +347,7 @@ export default function LandingPage() {
       <section className="border-b border-line bg-surface/40">
         <div className="mx-auto max-w-3xl px-6 py-24">
           <RevealOnScroll>
-            <h2 className="mono text-2xl font-semibold tracking-tighter md:text-3xl">
+            <h2 className="display text-3xl tracking-tight md:text-4xl">
               Questions, answered.
             </h2>
           </RevealOnScroll>
@@ -360,17 +371,19 @@ export default function LandingPage() {
 
       {/* ── Final CTA ───────────────────────────────────── */}
       <section className="relative overflow-hidden border-b border-line">
+        <div className="glow-gold pointer-events-none absolute inset-0" aria-hidden />
         <div
           className="grid-bg mask-fade pointer-events-none absolute inset-0"
           aria-hidden
         />
         <div className="relative mx-auto max-w-3xl px-6 py-28 text-center">
           <FadeUp>
-            <span className="badge text-ink-muted">// stop typing call notes</span>
-            <h2 className="mono mt-5 text-3xl font-bold tracking-tighter md:text-4xl">
-              Your next call can log itself.
+            <span className="eyebrow text-ink-muted">stop typing call notes</span>
+            <h2 className="display mt-5 text-4xl tracking-tight md:text-5xl">
+              Your next call can{" "}
+              <span className="italic text-accent">log itself.</span>
             </h2>
-            <p className="mx-auto mt-4 max-w-md text-ink-secondary">
+            <p className="mx-auto mt-5 max-w-md text-ink-secondary">
               Connect once and every recorded call turns into clean CRM data —
               automatically, from here on.
             </p>

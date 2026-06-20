@@ -7,8 +7,8 @@ export const contentType = "image/png";
 
 /**
  * Dynamic Open Graph card, rendered at request time by next/og.
- * Terminal-native: near-black canvas, hairline frame, electric-green accent.
- * Uses the default sans (no remote font fetch) so it never fails to render.
+ * "Dispatch" theme: warm near-black canvas, bone ink, solar-gold signal.
+ * Uses default system fonts (no remote fetch) so it never fails to render.
  */
 export default function OpengraphImage() {
   const mono =
@@ -23,7 +23,7 @@ export default function OpengraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: "#080808",
+          background: "#0a0907",
           padding: "72px",
           fontFamily: mono,
         }}
@@ -37,46 +37,47 @@ export default function OpengraphImage() {
           }}
         >
           <div style={{ display: "flex", fontSize: 34, fontWeight: 700, letterSpacing: -1 }}>
-            <span style={{ color: "#f5f5f5" }}>followup</span>
-            <span style={{ color: "#00ff88" }}>.ai</span>
+            <span style={{ color: "#f3ecdd" }}>followup</span>
+            <span style={{ color: "#f4b63e" }}>.ai</span>
           </div>
           <div
             style={{
               display: "flex",
               alignItems: "center",
               gap: 12,
-              border: "1px solid #1a1a1a",
+              border: "1px solid #2a241b",
               borderRadius: 6,
               padding: "10px 18px",
               fontSize: 22,
-              color: "#00ff88",
+              color: "#f4b63e",
               letterSpacing: 1,
             }}
           >
-            <div style={{ width: 12, height: 12, borderRadius: 12, background: "#00ff88", display: "flex" }} />
+            <div style={{ width: 12, height: 12, borderRadius: 12, background: "#f4b63e", display: "flex" }} />
             LIVE
           </div>
         </div>
 
         {/* headline */}
         <div style={{ display: "flex", flexDirection: "column" }}>
-          <div style={{ display: "flex", color: "#444444", fontSize: 26, letterSpacing: 2, marginBottom: 24 }}>
-            // MEETING-TO-CRM, ON AUTOPILOT
+          <div style={{ display: "flex", color: "#6a6253", fontSize: 26, letterSpacing: 2, marginBottom: 24 }}>
+            MEETING-TO-CRM, ON AUTOPILOT
           </div>
           <div
             style={{
               display: "flex",
               flexDirection: "column",
-              fontSize: 92,
-              fontWeight: 700,
+              fontFamily: "Georgia, 'Times New Roman', serif",
+              fontSize: 96,
+              fontWeight: 600,
               letterSpacing: -3,
-              lineHeight: 1.02,
+              lineHeight: 1.0,
             }}
           >
-            <span style={{ color: "#f5f5f5" }}>Every call. Logged.</span>
-            <span style={{ color: "#00ff88" }}>Automatically.</span>
+            <span style={{ color: "#f3ecdd" }}>Every call. Logged.</span>
+            <span style={{ color: "#f4b63e", fontStyle: "italic" }}>Automatically.</span>
           </div>
-          <div style={{ display: "flex", color: "#888888", fontSize: 30, marginTop: 30, maxWidth: 900 }}>
+          <div style={{ display: "flex", color: "#a59c8b", fontSize: 30, marginTop: 30, maxWidth: 900 }}>
             AI transcribes your sales calls and pushes structured data straight to HubSpot.
           </div>
         </div>
@@ -87,17 +88,17 @@ export default function OpengraphImage() {
             display: "flex",
             alignItems: "center",
             gap: 16,
-            border: "1px solid #1a1a1a",
-            background: "#0f0f0f",
+            border: "1px solid #2a241b",
+            background: "#14110c",
             borderRadius: 8,
             padding: "22px 28px",
             fontSize: 26,
           }}
         >
-          <span style={{ color: "#888888" }}>{">"} pushing to hubspot</span>
-          <span style={{ color: "#444444" }}>...</span>
-          <span style={{ color: "#00ff88" }}>[SYNCED]</span>
-          <span style={{ color: "#888888" }}>2 contacts, 1 note</span>
+          <span style={{ color: "#a59c8b" }}>{">"} pushing to hubspot</span>
+          <span style={{ color: "#6a6253" }}>...</span>
+          <span style={{ color: "#54d98c" }}>[SYNCED]</span>
+          <span style={{ color: "#a59c8b" }}>2 contacts, 1 note</span>
         </div>
       </div>
     ),

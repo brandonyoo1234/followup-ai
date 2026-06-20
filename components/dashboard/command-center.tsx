@@ -102,7 +102,7 @@ export function CommandCenter({ meetings }: { meetings: MeetingDetail[] }) {
       {/* ── Stats strip ──────────────────────────────────── */}
       <div className="grid shrink-0 grid-cols-3 divide-x divide-line border-b border-line sm:grid-cols-5">
         <Stat label="meetings" value={stats.total} />
-        <Stat label="synced" value={stats.synced} tone="accent" />
+        <Stat label="synced" value={stats.synced} tone="success" />
         <Stat label="in flight" value={stats.active} tone="warn" />
         <Stat
           label="failed"
@@ -194,17 +194,19 @@ function Stat({
 }: {
   label: string;
   value: number;
-  tone?: "accent" | "warn" | "danger";
+  tone?: "accent" | "success" | "warn" | "danger";
   className?: string;
 }) {
   const toneClass =
     tone === "accent"
       ? "text-accent"
-      : tone === "warn"
-        ? "text-warn"
-        : tone === "danger"
-          ? "text-danger"
-          : "text-ink";
+      : tone === "success"
+        ? "text-success"
+        : tone === "warn"
+          ? "text-warn"
+          : tone === "danger"
+            ? "text-danger"
+            : "text-ink";
   return (
     <div className={cn("flex flex-col gap-1 px-5 py-3.5", className)}>
       <span className="badge text-ink-muted">{label}</span>

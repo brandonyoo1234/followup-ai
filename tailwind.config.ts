@@ -10,31 +10,38 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        // Terminal-native palette — see AGENTS spec. No purple, no blue, no gradients.
-        background: "#080808",
-        surface: "#0f0f0f",
-        line: "#1a1a1a",
+        // "Dispatch" — warm editorial-dark. Solar gold signal on warm black.
+        background: "#0a0907",
+        surface: {
+          DEFAULT: "#14110c",
+          2: "#1b170f",
+        },
+        line: {
+          DEFAULT: "#2a241b",
+          strong: "#3a3225",
+        },
         accent: {
-          DEFAULT: "#00ff88",
-          dim: "#00cc6e",
+          DEFAULT: "#f4b63e", // solar gold — brand / CTA / active
+          dim: "#d2962a",
         },
         ink: {
-          DEFAULT: "#f5f5f5", // headings
-          secondary: "#888888",
-          muted: "#444444",
+          DEFAULT: "#f3ecdd", // warm bone
+          secondary: "#a59c8b",
+          muted: "#6a6253",
         },
-        danger: "#ff4444",
-        warn: "#ffb020",
+        success: "#54d98c",
+        danger: "#ff6a4d",
+        warn: "#f4b63e",
       },
       fontFamily: {
-        sans: ["var(--font-geist-sans)", "system-ui", "sans-serif"],
-        mono: ["var(--font-jetbrains-mono)", "ui-monospace", "monospace"],
+        sans: ["var(--font-sans)", "system-ui", "sans-serif"],
+        display: ["var(--font-display)", "Georgia", "serif"],
+        mono: ["var(--font-mono)", "ui-monospace", "monospace"],
       },
       letterSpacing: {
-        tightest: "-0.03em",
+        tightest: "-0.04em",
       },
       borderRadius: {
-        // Nothing above 6px, per spec.
         sm: "3px",
         DEFAULT: "4px",
         md: "6px",

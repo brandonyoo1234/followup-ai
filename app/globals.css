@@ -2,14 +2,24 @@
 @tailwind components;
 @tailwind utilities;
 
+/*
+ * "Dispatch" — a warm editorial-dark theme.
+ * Warm near-black, bone/cream ink, solar-gold signal. Atmosphere over flatness.
+ */
 :root {
-  --background: #080808;
-  --surface: #0f0f0f;
-  --line: #1a1a1a;
-  --accent: #00ff88;
-  --ink: #f5f5f5;
-  --ink-secondary: #888888;
-  --ink-muted: #444444;
+  --background: #0a0907;
+  --surface: #14110c;
+  --surface-2: #1b170f;
+  --line: #2a241b;
+  --line-strong: #3a3225;
+  --accent: #f4b63e; /* solar gold — brand / CTA / active */
+  --accent-dim: #d2962a;
+  --success: #54d98c; /* synced / done */
+  --warn: #f4b63e; /* in-flight (shares the gold signal) */
+  --danger: #ff6a4d; /* failed */
+  --ink: #f3ecdd; /* warm bone */
+  --ink-secondary: #a59c8b;
+  --ink-muted: #6a6253;
 }
 
 @layer base {
@@ -23,20 +33,17 @@
 
   body {
     background-color: var(--background);
+    /* Fine film grain baked into the background — depth, no stacking issues. */
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
     color: var(--ink);
-    font-family: var(--font-geist-sans), system-ui, sans-serif;
+    font-family: var(--font-sans), system-ui, sans-serif;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
 
-  h1, h2, h3, h4 {
-    letter-spacing: -0.03em;
-    font-weight: 600;
-  }
-
   ::selection {
-    background: rgba(0, 255, 136, 0.22);
-    color: #f5f5f5;
+    background: rgba(244, 182, 62, 0.26);
+    color: #fff;
   }
 
   /* Terminal-flavored scrollbar */
@@ -53,21 +60,27 @@
     border-radius: 0;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: #2a2a2a;
+    background: var(--line-strong);
   }
 }
 
 @layer components {
-  /* Monospace status badge, bracket notation — the signature detail. */
+  /* Editorial serif display — the signature voice. */
+  .display {
+    font-family: var(--font-display), Georgia, serif;
+    letter-spacing: -0.02em;
+    font-weight: 600;
+  }
+
+  /* Monospace bracket/label token — data, status, timestamps. */
   .badge {
-    font-family: var(--font-jetbrains-mono), monospace;
+    font-family: var(--font-mono), monospace;
     font-size: 11px;
-    letter-spacing: 0.02em;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
     white-space: nowrap;
   }
 
-  /* A single hairline divider used to separate sections (not cards). */
   .hr {
     height: 1px;
     background: var(--line);
@@ -75,7 +88,15 @@
   }
 
   .mono {
-    font-family: var(--font-jetbrains-mono), monospace;
+    font-family: var(--font-mono), monospace;
+  }
+
+  /* Hairline-boxed eyebrow used above headings. */
+  .eyebrow {
+    font-family: var(--font-mono), monospace;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
   }
 }
 
@@ -92,30 +113,49 @@
   50%, 100% { opacity: 0; }
 }
 
-/* Faint terminal grid — used as a hero/section backdrop. */
+/* Faint warm grid — section/hero backdrop. */
 .grid-bg {
   background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
-  background-size: 56px 56px;
+    linear-gradient(to right, rgba(243, 236, 221, 0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(243, 236, 221, 0.025) 1px, transparent 1px);
+  background-size: 60px 60px;
 }
 
-/* Radial mask so a grid/texture fades out toward the edges. */
+/* Soft radial spotlight — warm gold glow for atmosphere. */
+.glow-gold {
+  background: radial-gradient(
+    60% 60% at 70% 20%,
+    rgba(244, 182, 62, 0.14) 0%,
+    rgba(244, 182, 62, 0.04) 35%,
+    transparent 70%
+  );
+}
+
+/* Mask a layer so it fades out toward the edges. */
 .mask-fade {
-  -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 40%, #000 30%, transparent 100%);
-  mask-image: radial-gradient(ellipse 80% 60% at 50% 40%, #000 30%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 35%, #000 30%, transparent 100%);
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 35%, #000 30%, transparent 100%);
 }
 
-/* Slow drift for ambient backdrops. */
 @keyframes grid-drift {
   0% { background-position: 0 0; }
-  100% { background-position: 56px 56px; }
+  100% { background-position: 60px 60px; }
 }
 .grid-drift {
-  animation: grid-drift 9s linear infinite;
+  animation: grid-drift 11s linear infinite;
 }
 
-/* Respect users who prefer less motion — kill all non-essential animation. */
+/* Orchestrated hero entrance — staggered rise. */
+@keyframes rise {
+  0% { opacity: 0; transform: translateY(14px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+.rise {
+  opacity: 0;
+  animation: rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Respect reduced-motion — kill non-essential animation. */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -125,4 +165,5 @@
     transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;
   }
+  .rise { opacity: 1; }
 }

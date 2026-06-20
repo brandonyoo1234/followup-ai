@@ -56,10 +56,8 @@ export default function AuthPage() {
         </Link>
 
         <div className="rounded-md border border-line bg-surface p-8">
-          <h1 className="mono text-lg font-semibold tracking-tight">
-            Sign in
-          </h1>
-          <p className="mt-1 text-sm text-ink-secondary">
+          <h1 className="display text-2xl tracking-tight">Sign in</h1>
+          <p className="mt-1.5 text-sm text-ink-secondary">
             Start logging every call automatically.
           </p>
 

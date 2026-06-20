@@ -36,7 +36,7 @@ function colorLine(line: string, key: number) {
   if (line.startsWith(">")) {
     const synced = line.includes("[SYNCED]");
     return (
-      <span key={key} className={synced ? "text-accent" : "text-ink-secondary"}>
+      <span key={key} className={synced ? "text-success" : "text-ink-secondary"}>
         {line}
         {"\n"}
       </span>
@@ -95,7 +95,7 @@ export function LiveTerminal() {
   const lines = shown.split("\n");
 
   return (
-    <div className="overflow-hidden rounded-md border border-line bg-surface shadow-[0_0_60px_-15px_rgba(0,255,136,0.15)]">
+    <div className="overflow-hidden rounded-md border border-line bg-surface shadow-[0_0_70px_-15px_rgba(244,182,62,0.2)]">
       {/* title bar */}
       <div className="flex items-center gap-2 border-b border-line bg-background/60 px-4 py-2.5">
         <span className="h-2.5 w-2.5 rounded-full border border-line" />

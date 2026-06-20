@@ -31,7 +31,7 @@ const TONE_LABEL: Record<ToastTone, string> = {
 };
 
 const TONE_CLASS: Record<ToastTone, string> = {
-  success: "text-accent",
+  success: "text-success",
   error: "text-danger",
   info: "text-ink-secondary",
 };

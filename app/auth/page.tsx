@@ -36,12 +36,18 @@ export default function AuthPage() {
     setErr(null);
     try {
       const supabase = createClient();
-      await supabase.auth.signInWithOAuth({
+      // signInWithOAuth returns { data, error } — it does NOT throw when the
+      // provider isn't configured, so check the error and surface it instead
+      // of silently doing nothing.
+      const { data, error } = await supabase.auth.signInWithOAuth({
         provider: "google",
         options: { redirectTo: `${location.origin}/auth/callback` },
       });
+      if (error) throw error;
+      // Fallback: if the SDK returned a URL but didn't auto-redirect, go now.
+      if (data?.url) window.location.assign(data.url);
     } catch {
-      setErr("Google sign-in is unavailable right now.");
+      setErr("Google sign-in isn't set up yet. Use the magic link above.");
     }
   }
 

@@ -145,8 +145,8 @@ export default function TermsPage() {
           We may update these Terms from time to time; material changes will be
           posted here with an updated date. Continued use after changes means
           you accept them. Questions? Contact{" "}
-          <a href="mailto:legal@followup.ai" className="text-accent">
-            legal@followup.ai
+          <a href="mailto:brandonyoo3147@gmail.com" className="text-accent">
+            brandonyoo3147@gmail.com
           </a>
           .
         </p>

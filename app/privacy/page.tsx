@@ -132,8 +132,8 @@ export default function PrivacyPage() {
         <p>
           We may update this policy; material changes will be posted here with a
           new date. For privacy questions or to exercise your rights, contact{" "}
-          <a href="mailto:privacy@followup.ai" className="text-accent">
-            privacy@followup.ai
+          <a href="mailto:brandonyoo3147@gmail.com" className="text-accent">
+            brandonyoo3147@gmail.com
           </a>
           .
         </p>

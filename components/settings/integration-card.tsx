@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
+import { useToast } from "@/components/ui/toast";
 import { cn } from "@/lib/utils";
 import type { IntegrationProvider } from "@/lib/types";
 
@@ -18,6 +19,7 @@ export function IntegrationCard({
 }) {
   const [isConnected, setConnected] = useState(connected);
   const [busy, setBusy] = useState(false);
+  const { toast } = useToast();
 
   async function disconnect() {
     setBusy(true);
@@ -27,7 +29,14 @@ export function IntegrationCard({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ provider }),
       });
-      if (res.ok) setConnected(false);
+      if (res.ok) {
+        setConnected(false);
+        toast(`${name} disconnected`, "success");
+      } else {
+        toast(`Couldn't disconnect ${name}`, "error");
+      }
+    } catch {
+      toast("Network error — try again", "error");
     } finally {
       setBusy(false);
     }

@@ -1,4 +1,5 @@
 import { Sidebar } from "@/components/dashboard/sidebar";
+import { AppChrome } from "@/components/app-chrome";
 import { getAccountState } from "@/lib/queries";
 
 export default async function SettingsLayout({
@@ -8,9 +9,11 @@ export default async function SettingsLayout({
 }) {
   const { email, plan } = await getAccountState();
   return (
-    <div className="min-h-screen">
-      <Sidebar email={email} plan={plan} />
-      <div className="pl-[240px]">{children}</div>
-    </div>
+    <AppChrome>
+      <div className="min-h-screen">
+        <Sidebar email={email} plan={plan} />
+        <div className="pl-[240px]">{children}</div>
+      </div>
+    </AppChrome>
   );
 }

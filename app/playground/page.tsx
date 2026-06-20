@@ -21,10 +21,46 @@ Marcus: Will do.
 Rep: And let's get the whole team on a demo. Does the 25th work?
 Sarah: June 25th works. Let's lock it in.`;
 
+/**
+ * Pre-computed extraction for the default sample. Shown when the live dev
+ * endpoint is unavailable (it is disabled outside development) so the public
+ * playground still demonstrates real output — without any live AI cost.
+ */
+const SAMPLE_RESULT: ExtractionResult = {
+  summary:
+    "Brightwave Logistics, a 60-rep sales org, is evaluating Followup.ai to fix inconsistent post-call CRM logging in Salesforce. Sarah Chen owns the decision with budget approved this quarter, and they're comparing proposals now. Next steps: send the 60-seat proposal by Friday, Marcus completes the security questionnaire, and a full-team demo is locked for June 25.",
+  contacts: [
+    {
+      name: "Sarah Chen",
+      title: "VP of Sales",
+      company: "Brightwave Logistics",
+      email: "sarah.chen@brightwave.io",
+      phone: "415-555-0142",
+    },
+    {
+      name: "Marcus Reed",
+      title: "Head of Operations",
+      company: "Brightwave Logistics",
+      email: "marcus@brightwave.io",
+      phone: null,
+    },
+  ],
+  action_items: [
+    { owner: "You", task: "Send proposal for the 60-seat plan", due_date: "2026-06-19" },
+    { owner: "Marcus Reed", task: "Complete the security questionnaire", due_date: "2026-06-19" },
+    { owner: "You", task: "Schedule a full-team demo", due_date: "2026-06-25" },
+  ],
+  deal_stage: "proposal",
+  deal_notes:
+    "60 reps; current pain is reps not logging calls in Salesforce. Budget approved this quarter. Comparing against two other vendors.",
+  next_meeting: "2026-06-25",
+};
+
 export default function PlaygroundPage() {
   const [transcript, setTranscript] = useState(SAMPLE);
   const [result, setResult] = useState<ExtractionResult | null>(null);
   const [ms, setMs] = useState<number | null>(null);
+  const [demo, setDemo] = useState(false);
   const [err, setErr] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
 
@@ -33,12 +69,28 @@ export default function PlaygroundPage() {
     setErr(null);
     setResult(null);
     setMs(null);
+    setDemo(false);
     try {
       const res = await fetch("/api/dev/extract", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ transcript }),
       });
+
+      // The live extraction endpoint is dev-only (returns 404 in production).
+      // Fall back to the canned sample so the public demo still shows output.
+      if (res.status === 404) {
+        if (transcript.trim() === SAMPLE.trim()) {
+          setResult(SAMPLE_RESULT);
+          setDemo(true);
+        } else {
+          setErr(
+            "Live extraction on custom transcripts runs inside the app — sign in to try it on your own calls.",
+          );
+        }
+        return;
+      }
+
       const data = await res.json();
       if (!res.ok || !data.ok) throw new Error(data.error || "Extraction failed");
       setResult(data.result);
@@ -56,7 +108,7 @@ export default function PlaygroundPage() {
         <Link href="/" className="mono text-sm font-semibold">
           followup<span className="text-accent">.ai</span>
         </Link>
-        <span className="badge text-ink-muted">// extraction playground · dev</span>
+        <span className="badge text-ink-muted">// extraction playground</span>
       </div>
 
       <FadeUp className="mt-8">
@@ -96,6 +148,9 @@ export default function PlaygroundPage() {
             <label className="badge text-ink-muted">// extracted</label>
             {ms !== null && (
               <span className="mono text-xs text-accent">done in {ms}ms</span>
+            )}
+            {demo && (
+              <span className="mono text-xs text-ink-muted">// sample output</span>
             )}
           </div>
 

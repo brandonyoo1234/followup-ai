@@ -1,28 +1,45 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { motion, type HTMLMotionProps } from "framer-motion";
+import { motion } from "framer-motion";
 
 // Exponential ease-out. No spring, no bounce — per design spec.
 const EASE = [0.22, 1, 0.36, 1] as const;
+const EASE_CSS = "cubic-bezier(0.22, 1, 0.36, 1)";
 
-/** 180ms fade + 8px upward translate. The app's standard entrance. */
+/**
+ * Standard entrance: a fade + 8px upward translate on mount.
+ * CSS-transition based (not rAF/framer) so the final state is applied even
+ * when the tab is hidden or motion is reduced — content is never stranded
+ * invisible. `delay` is in seconds.
+ */
 export function FadeUp({
   children,
   delay = 0,
   className,
-  ...props
-}: HTMLMotionProps<"div"> & { delay?: number }) {
+}: {
+  children: React.ReactNode;
+  delay?: number;
+  className?: string;
+}) {
+  const [shown, setShown] = useState(false);
+  useEffect(() => {
+    // setTimeout (unlike rAF) still fires in a hidden tab, so this resolves
+    // in every environment; the paint tick lets the transition actually play.
+    const id = setTimeout(() => setShown(true), 10);
+    return () => clearTimeout(id);
+  }, []);
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 8 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.18, ease: EASE, delay }}
+    <div
       className={className}
-      {...props}
+      style={{
+        opacity: shown ? 1 : 0,
+        transform: shown ? "none" : "translateY(8px)",
+        transition: `opacity 0.5s ${EASE_CSS} ${delay}s, transform 0.5s ${EASE_CSS} ${delay}s`,
+      }}
     >
       {children}
-    </motion.div>
+    </div>
   );
 }
 
@@ -53,6 +70,8 @@ export function RevealOnScroll({
     const el = ref.current;
     if (!el) return;
     let done = false;
+    let raf = 0;
+    let timer: ReturnType<typeof setTimeout> | undefined;
 
     const reveal = () => {
       if (done) return;
@@ -68,15 +87,17 @@ export function RevealOnScroll({
     const cleanup = () => {
       window.removeEventListener("scroll", check);
       window.removeEventListener("resize", check);
-      clearTimeout(timer);
+      if (timer) clearTimeout(timer);
       cancelAnimationFrame(raf);
     };
 
-    check();
-    const raf = requestAnimationFrame(check); // catch post-mount anchor scroll
-    const timer = setTimeout(reveal, 1500); // safety net: never stay hidden
+    // Register everything BEFORE the first synchronous check so that an
+    // immediate reveal (element already in view at mount) can clean up safely.
     window.addEventListener("scroll", check, { passive: true });
     window.addEventListener("resize", check);
+    raf = requestAnimationFrame(check); // catch post-mount anchor scroll
+    timer = setTimeout(reveal, 1500); // safety net: never stay hidden
+    check();
     return cleanup;
   }, []);
 

@@ -6,11 +6,11 @@ import { PLANS } from "@/lib/config";
 import { cn } from "@/lib/utils";
 
 const PIPELINE = [
-  "Call ends",
-  "Webhook fires",
-  "Transcribe",
-  "Extract",
-  "Sync to CRM",
+  { step: "Call ends", detail: "Zoom or Meet finishes recording" },
+  { step: "Webhook fires", detail: "We're notified the instant it's done" },
+  { step: "Transcribe", detail: "Audio → text, then audio is deleted" },
+  { step: "Extract", detail: "Claude pulls the structured fields" },
+  { step: "Sync to CRM", detail: "Written straight into HubSpot" },
 ];
 
 const METRICS = [
@@ -86,62 +86,116 @@ const FAQ = [
   },
 ];
 
+/**
+ * Editorial "field report" section: a left index rail (number + kicker) with a
+ * vertical hairline, and the content in the wide right column. The rail collapses
+ * above the content on mobile.
+ */
+function Filed({
+  n,
+  kicker,
+  id,
+  className,
+  children,
+}: {
+  n: string;
+  kicker: string;
+  id?: string;
+  className?: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <section id={id} className={cn("border-b border-line", className)}>
+      <div className="mx-auto max-w-6xl px-6">
+        <div className="grid grid-cols-12">
+          <div className="col-span-12 flex items-baseline gap-4 pt-10 md:col-span-3 md:flex-col md:items-start md:gap-2 md:py-16">
+            <span className="display text-2xl text-accent">{n}</span>
+            <span className="eyebrow text-ink-muted">{kicker}</span>
+          </div>
+          <div className="col-span-12 pb-14 pt-6 md:col-span-9 md:border-l md:border-line md:py-16 md:pl-10 lg:pl-14">
+            {children}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export default function LandingPage() {
   return (
     <main className="min-h-screen">
-      {/* ── Nav ─────────────────────────────────────────── */}
-      <nav className="sticky top-0 z-50 border-b border-line bg-background/80 backdrop-blur">
-        <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-6">
-          <Link href="/" className="mono text-sm font-semibold tracking-tight">
-            followup<span className="text-accent">.ai</span>
-          </Link>
-          <div className="flex items-center gap-1">
-            <Button asChild variant="ghost" size="sm" className="hidden sm:inline-flex">
-              <a href="#how">How it works</a>
-            </Button>
-            <Button asChild variant="ghost" size="sm" className="hidden sm:inline-flex">
-              <a href="#pricing">Pricing</a>
-            </Button>
-            <Button asChild variant="ghost" size="sm">
-              <Link href="/auth">Sign in</Link>
-            </Button>
-            <Button asChild variant="accent" size="sm">
-              <Link href="/auth">Get started</Link>
-            </Button>
+      {/* ── Masthead ─────────────────────────────────────── */}
+      <header className="sticky top-0 z-50 bg-background/85 backdrop-blur">
+        <nav className="border-b border-line">
+          <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-6">
+            <Link href="/" className="mono text-sm font-semibold tracking-tight">
+              followup<span className="text-accent">.ai</span>
+            </Link>
+            <div className="flex items-center gap-1">
+              <Button asChild variant="ghost" size="sm" className="hidden sm:inline-flex">
+                <a href="#how">How it works</a>
+              </Button>
+              <Button asChild variant="ghost" size="sm" className="hidden sm:inline-flex">
+                <a href="#pricing">Pricing</a>
+              </Button>
+              <Button asChild variant="ghost" size="sm">
+                <Link href="/auth">Sign in</Link>
+              </Button>
+              <Button asChild variant="accent" size="sm">
+                <Link href="/auth">Get started</Link>
+              </Button>
+            </div>
+          </div>
+        </nav>
+        {/* kicker rule — the broadsheet strapline */}
+        <div className="border-b border-line bg-surface/30">
+          <div className="mx-auto flex max-w-6xl items-center gap-4 px-6 py-1.5">
+            <span className="eyebrow text-ink-muted">Est. 2026</span>
+            <span className="hr flex-1" />
+            <span className="eyebrow hidden text-ink-secondary sm:inline">
+              Automated meeting-to-CRM intelligence
+            </span>
+            <span className="hr flex-1" />
+            <span className="eyebrow text-ink-muted">No. 01</span>
           </div>
         </div>
-      </nav>
+      </header>
 
-      {/* ── Hero ────────────────────────────────────────── */}
+      {/* ── Hero — oversized broadsheet headline ─────────── */}
       <section className="relative overflow-hidden border-b border-line">
         <div className="glow-gold pointer-events-none absolute inset-0" aria-hidden />
         <div
           className="grid-bg grid-drift mask-fade pointer-events-none absolute inset-0"
           aria-hidden
         />
-        <div className="relative mx-auto max-w-6xl px-6 pb-20 pt-16 md:pt-24">
-          <div className="grid items-center gap-12 lg:grid-cols-2">
-            <div>
-              <FadeUp>
-                <span className="eyebrow inline-flex items-center gap-2 rounded-full border border-line bg-surface/60 px-3 py-1 text-ink-secondary">
-                  <span className="inline-block h-1.5 w-1.5 animate-pulse-dot rounded-full bg-accent" />
-                  meeting-to-CRM, on autopilot
-                </span>
-              </FadeUp>
-              <FadeUp delay={0.06}>
-                <h1 className="display mt-6 text-5xl leading-[0.98] text-ink md:text-6xl lg:text-[4.6rem]">
-                  Every call.
-                  <br />
-                  Logged.
-                  <br />
-                  <span className="italic text-accent">Automatically.</span>
-                </h1>
-              </FadeUp>
+        <div className="relative mx-auto max-w-6xl px-6 pt-14 md:pt-20">
+          <FadeUp>
+            <div className="flex items-center gap-3">
+              <span className="inline-block h-1.5 w-1.5 animate-pulse-dot rounded-full bg-accent" />
+              <span className="eyebrow text-ink-secondary">
+                The brief — meeting-to-CRM, on autopilot
+              </span>
+            </div>
+          </FadeUp>
+          <FadeUp delay={0.06}>
+            <h1 className="display mt-7 text-[clamp(3rem,11vw,7.5rem)] leading-[0.9] text-ink">
+              Every call.
+              <br />
+              Logged.{" "}
+              <span className="italic text-accent">Automatically.</span>
+            </h1>
+          </FadeUp>
+        </div>
+
+        {/* supporting row: copy + spec on the left, live terminal on the right */}
+        <div className="relative mx-auto mt-12 max-w-6xl border-t border-line px-6">
+          <div className="grid grid-cols-12">
+            <div className="col-span-12 py-10 md:col-span-5 md:py-12">
               <FadeUp delay={0.12}>
-                <p className="mt-7 max-w-md text-base leading-relaxed text-ink-secondary">
+                <p className="max-w-md text-base leading-relaxed text-ink-secondary">
                   Followup.ai transcribes your sales calls, extracts the
-                  structured data that matters, and pushes it straight to HubSpot.
-                  No notes. No copy-paste. No deal slipping through.
+                  structured data that matters, and pushes it straight to
+                  HubSpot. No notes. No copy-paste. No deal slipping through.
                 </p>
               </FadeUp>
               <FadeUp delay={0.18}>
@@ -155,54 +209,76 @@ export default function LandingPage() {
                 </div>
               </FadeUp>
               <FadeUp delay={0.24}>
-                <p className="mono mt-5 text-xs text-ink-muted">
-                  No credit card · connects in under 2 minutes
-                </p>
+                <dl className="mt-10 grid grid-cols-3 gap-px border border-line bg-line text-center">
+                  {[
+                    ["engine", "sonnet-4"],
+                    ["sources", "zoom·meet"],
+                    ["crm", "hubspot"],
+                  ].map(([k, v]) => (
+                    <div key={k} className="bg-background px-2 py-3">
+                      <dt className="eyebrow text-ink-muted">{k}</dt>
+                      <dd className="mono mt-1 text-xs text-ink">{v}</dd>
+                    </div>
+                  ))}
+                </dl>
               </FadeUp>
             </div>
-
-            <FadeUp delay={0.1}>
-              <LiveTerminal />
-            </FadeUp>
+            <div className="col-span-12 py-10 md:col-span-7 md:border-l md:border-line md:py-12 md:pl-10 lg:pl-14">
+              <FadeUp delay={0.1}>
+                <LiveTerminal />
+              </FadeUp>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* ── Metrics band ────────────────────────────────── */}
+      {/* ── Metrics ticker ───────────────────────────────── */}
       <section className="border-b border-line bg-surface/40">
-        <div className="mx-auto grid max-w-6xl grid-cols-2 divide-line md:grid-cols-4 md:divide-x">
-          {METRICS.map((m) => (
-            <div key={m.k} className="px-6 py-8">
-              <p className="display text-4xl text-accent md:text-[2.75rem]">
-                {m.v}
-              </p>
-              <p className="mt-2 text-xs leading-relaxed text-ink-secondary">
-                {m.k}
-              </p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* ── Pipeline strip ──────────────────────────────── */}
-      <section id="how" className="border-b border-line">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-y-3 px-6 py-5">
-          {PIPELINE.map((step, i) => (
-            <div key={step} className="flex items-center gap-3">
-              <span className="badge text-ink-muted">
-                {String(i + 1).padStart(2, "0")}
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-10 gap-y-3 px-6 py-5">
+          {METRICS.map((m, i) => (
+            <div key={m.k} className="flex items-baseline gap-2.5">
+              <span className="mono text-ink-muted">
+                {i === 0 ? "" : "·"}
               </span>
-              <span className="mono text-sm text-ink-secondary">{step}</span>
-              {i < PIPELINE.length - 1 && (
-                <span className="ml-3 text-ink-muted">→</span>
-              )}
+              <span className="display text-2xl text-accent">{m.v}</span>
+              <span className="eyebrow text-ink-secondary">{m.k}</span>
             </div>
           ))}
         </div>
       </section>
 
-      {/* ── Features ────────────────────────────────────── */}
-      <section className="mx-auto max-w-6xl px-6 py-24">
+      {/* ── §01 How it works ─────────────────────────────── */}
+      <Filed n="01" kicker="How it works" id="how">
+        <RevealOnScroll>
+          <h2 className="display text-3xl tracking-tight md:text-4xl">
+            Five steps. Zero of them yours.
+          </h2>
+          <p className="mt-3 max-w-lg text-ink-secondary">
+            From the moment a call ends to a clean record in your pipeline — the
+            whole chain runs without anyone touching a keyboard.
+          </p>
+        </RevealOnScroll>
+        <ol className="mt-10 border-t border-line">
+          {PIPELINE.map((p, i) => (
+            <RevealOnScroll key={p.step} delay={i * 0.03}>
+              <li className="grid grid-cols-12 items-baseline gap-x-4 border-b border-line py-5">
+                <span className="mono col-span-2 text-sm text-ink-muted">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <span className="col-span-10 text-lg font-medium text-ink md:col-span-4">
+                  {p.step}
+                </span>
+                <span className="col-span-12 mt-1 text-sm text-ink-secondary md:col-span-6 md:mt-0">
+                  {p.detail}
+                </span>
+              </li>
+            </RevealOnScroll>
+          ))}
+        </ol>
+      </Filed>
+
+      {/* ── §02 Capabilities (ledger) ────────────────────── */}
+      <Filed n="02" kicker="Capabilities">
         <RevealOnScroll>
           <h2 className="display text-3xl tracking-tight md:text-4xl">
             Built like a tool, not a toy.
@@ -212,182 +288,174 @@ export default function LandingPage() {
             without anyone lifting a finger.
           </p>
         </RevealOnScroll>
-        <div className="mt-12 grid gap-px overflow-hidden rounded-md border border-line bg-line sm:grid-cols-2">
+        <div className="mt-10 border-t border-line">
           {FEATURES.map((f, i) => (
             <RevealOnScroll key={f.k} delay={i * 0.04}>
-              <div className="h-full bg-background p-8 transition-colors hover:bg-surface/40">
-                <span className="badge text-accent">{f.k}</span>
-                <h3 className="mt-4 text-lg font-semibold tracking-tight">
+              <div className="group grid grid-cols-12 items-baseline gap-x-4 gap-y-2 border-b border-line py-7 transition-colors hover:bg-surface/30">
+                <span className="display col-span-2 text-2xl text-accent md:text-3xl">
+                  {f.k}
+                </span>
+                <h3 className="col-span-10 text-lg font-medium text-ink md:col-span-4">
                   {f.t}
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-ink-secondary">
+                <p className="col-span-12 text-sm leading-relaxed text-ink-secondary md:col-span-6">
                   {f.d}
                 </p>
               </div>
             </RevealOnScroll>
           ))}
         </div>
-      </section>
+      </Filed>
 
-      {/* ── The old way vs Followup ─────────────────────── */}
-      <section className="border-y border-line bg-surface/40">
-        <div className="mx-auto max-w-6xl px-6 py-24">
-          <RevealOnScroll>
-            <h2 className="display text-3xl tracking-tight md:text-4xl">
-              Two ways to run a pipeline.
-            </h2>
-            <p className="mt-3 max-w-lg text-ink-secondary">
-              One depends on tired reps remembering to type. The other just
-              happens.
-            </p>
-          </RevealOnScroll>
-          <div className="mt-12 grid gap-5 md:grid-cols-2">
-            <RevealOnScroll>
-              <div className="h-full rounded-md border border-line bg-background p-7">
-                <span className="badge text-ink-muted">// the old way</span>
-                <ul className="mt-5 space-y-3">
-                  {OLD_WAY.map((item) => (
-                    <li
-                      key={item}
-                      className="flex items-start gap-3 text-sm text-ink-secondary"
-                    >
-                      <span className="mono mt-0.5 text-danger">✗</span>
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </RevealOnScroll>
-            <RevealOnScroll delay={0.06}>
-              <div className="h-full rounded-md border border-accent bg-background p-7 shadow-[0_0_60px_-20px_rgba(244,182,62,0.3)]">
-                <span className="badge text-accent">// with followup.ai</span>
-                <ul className="mt-5 space-y-3">
-                  {NEW_WAY.map((item) => (
-                    <li
-                      key={item}
-                      className="flex items-start gap-3 text-sm text-ink"
-                    >
-                      <span className="mono mt-0.5 text-accent">✓</span>
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </RevealOnScroll>
-          </div>
-        </div>
-      </section>
-
-      {/* ── Pricing ─────────────────────────────────────── */}
-      <section id="pricing" className="border-b border-line">
-        <div className="mx-auto max-w-6xl px-6 py-24">
-          <RevealOnScroll>
-            <h2 className="display text-3xl tracking-tight md:text-4xl">
-              Pricing
-            </h2>
-            <p className="mt-3 text-ink-secondary">
-              Flat monthly. Cancel anytime. Every plan includes AI extraction.
-            </p>
-          </RevealOnScroll>
-          <div className="mt-12 grid gap-5 md:grid-cols-3">
-            {PLANS.map((plan, i) => (
-              <RevealOnScroll key={plan.id} delay={i * 0.05}>
-                <div
-                  className={cn(
-                    "flex h-full flex-col rounded-md border bg-background p-7",
-                    plan.recommended
-                      ? "border-accent shadow-[0_0_60px_-20px_rgba(244,182,62,0.3)]"
-                      : "border-line",
-                  )}
-                >
-                  <div className="flex items-center justify-between">
-                    <span className="mono text-sm font-semibold tracking-wide">
-                      {plan.name}
-                    </span>
-                    {plan.recommended && (
-                      <span className="badge text-accent">[recommended]</span>
-                    )}
-                  </div>
-                  <div className="mt-5 flex items-baseline gap-1">
-                    <span className="mono text-4xl font-bold tracking-tight">
-                      ${plan.price}
-                    </span>
-                    <span className="mono text-sm text-ink-muted">/mo</span>
-                  </div>
-                  <p className="mt-3 text-sm text-ink-secondary">{plan.blurb}</p>
-                  <hr className="hr my-6" />
-                  <ul className="flex-1 space-y-2.5">
-                    {plan.features.map((feat) => (
-                      <li
-                        key={feat}
-                        className="flex items-start gap-2 text-sm text-ink-secondary"
-                      >
-                        <span className="mt-0.5 text-accent">›</span>
-                        {feat}
-                      </li>
-                    ))}
-                  </ul>
-                  <Button
-                    asChild
-                    variant={plan.recommended ? "accent" : "outline"}
-                    className="mt-7"
+      {/* ── §03 The difference ───────────────────────────── */}
+      <Filed n="03" kicker="The difference" className="bg-surface/30">
+        <RevealOnScroll>
+          <h2 className="display text-3xl tracking-tight md:text-4xl">
+            Two ways to run a pipeline.
+          </h2>
+          <p className="mt-3 max-w-lg text-ink-secondary">
+            One depends on tired reps remembering to type. The other just
+            happens.
+          </p>
+        </RevealOnScroll>
+        <RevealOnScroll>
+          <div className="mt-10 grid overflow-hidden rounded-md border border-line md:grid-cols-2">
+            <div className="border-b border-line p-7 md:border-b-0 md:border-r">
+              <span className="eyebrow text-ink-muted">The old way</span>
+              <ul className="mt-5 space-y-3">
+                {OLD_WAY.map((item) => (
+                  <li
+                    key={item}
+                    className="flex items-start gap-3 text-sm text-ink-secondary"
                   >
-                    <a href={`/api/billing/checkout?plan=${plan.id}`}>
-                      Choose {plan.name.charAt(0) + plan.name.slice(1).toLowerCase()}
-                    </a>
-                  </Button>
-                </div>
-              </RevealOnScroll>
-            ))}
+                    <span className="mono mt-0.5 text-danger">✗</span>
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="bg-background/40 p-7">
+              <span className="eyebrow text-accent">With followup.ai</span>
+              <ul className="mt-5 space-y-3">
+                {NEW_WAY.map((item) => (
+                  <li
+                    key={item}
+                    className="flex items-start gap-3 text-sm text-ink"
+                  >
+                    <span className="mono mt-0.5 text-success">✓</span>
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
-        </div>
-      </section>
+        </RevealOnScroll>
+      </Filed>
 
-      {/* ── FAQ ─────────────────────────────────────────── */}
-      <section className="border-b border-line bg-surface/40">
-        <div className="mx-auto max-w-3xl px-6 py-24">
-          <RevealOnScroll>
-            <h2 className="display text-3xl tracking-tight md:text-4xl">
-              Questions, answered.
-            </h2>
-          </RevealOnScroll>
-          <div className="mt-10 divide-y divide-line border-y border-line">
-            {FAQ.map((item) => (
-              <details key={item.q} className="group">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5 [&::-webkit-details-marker]:hidden">
-                  <span className="text-sm font-medium text-ink">{item.q}</span>
-                  <span className="mono shrink-0 text-accent transition-transform duration-200 group-open:rotate-45">
-                    +
+      {/* ── §04 Pricing ──────────────────────────────────── */}
+      <Filed n="04" kicker="Subscription" id="pricing">
+        <RevealOnScroll>
+          <h2 className="display text-3xl tracking-tight md:text-4xl">
+            Pricing
+          </h2>
+          <p className="mt-3 text-ink-secondary">
+            Flat monthly. Cancel anytime. Every plan includes AI extraction.
+          </p>
+        </RevealOnScroll>
+        <div className="mt-10 grid gap-5 lg:grid-cols-3">
+          {PLANS.map((plan, i) => (
+            <RevealOnScroll key={plan.id} delay={i * 0.05}>
+              <div
+                className={cn(
+                  "flex h-full flex-col rounded-md border bg-background p-7",
+                  plan.recommended
+                    ? "border-accent shadow-[0_0_60px_-20px_rgba(244,182,62,0.3)]"
+                    : "border-line",
+                )}
+              >
+                <div className="flex items-center justify-between">
+                  <span className="mono text-sm font-semibold tracking-wide">
+                    {plan.name}
                   </span>
-                </summary>
-                <p className="max-w-2xl pb-5 text-sm leading-relaxed text-ink-secondary">
-                  {item.a}
-                </p>
-              </details>
-            ))}
-          </div>
+                  {plan.recommended && (
+                    <span className="badge text-accent">[recommended]</span>
+                  )}
+                </div>
+                <div className="mt-5 flex items-baseline gap-1">
+                  <span className="display text-5xl text-ink">${plan.price}</span>
+                  <span className="mono text-sm text-ink-muted">/mo</span>
+                </div>
+                <p className="mt-3 text-sm text-ink-secondary">{plan.blurb}</p>
+                <hr className="hr my-6" />
+                <ul className="flex-1 space-y-2.5">
+                  {plan.features.map((feat) => (
+                    <li
+                      key={feat}
+                      className="flex items-start gap-2 text-sm text-ink-secondary"
+                    >
+                      <span className="mt-0.5 text-accent">›</span>
+                      {feat}
+                    </li>
+                  ))}
+                </ul>
+                <Button
+                  asChild
+                  variant={plan.recommended ? "accent" : "outline"}
+                  className="mt-7"
+                >
+                  <a href={`/api/billing/checkout?plan=${plan.id}`}>
+                    Choose {plan.name.charAt(0) + plan.name.slice(1).toLowerCase()}
+                  </a>
+                </Button>
+              </div>
+            </RevealOnScroll>
+          ))}
         </div>
-      </section>
+      </Filed>
 
-      {/* ── Final CTA ───────────────────────────────────── */}
+      {/* ── §05 Questions ────────────────────────────────── */}
+      <Filed n="05" kicker="Questions">
+        <RevealOnScroll>
+          <h2 className="display text-3xl tracking-tight md:text-4xl">
+            Questions, answered.
+          </h2>
+        </RevealOnScroll>
+        <div className="mt-8 border-t border-line">
+          {FAQ.map((item) => (
+            <details key={item.q} className="group border-b border-line">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5 [&::-webkit-details-marker]:hidden">
+                <span className="text-base font-medium text-ink">{item.q}</span>
+                <span className="mono shrink-0 text-accent transition-transform duration-200 group-open:rotate-45">
+                  +
+                </span>
+              </summary>
+              <p className="max-w-2xl pb-5 text-sm leading-relaxed text-ink-secondary">
+                {item.a}
+              </p>
+            </details>
+          ))}
+        </div>
+      </Filed>
+
+      {/* ── Closing statement ────────────────────────────── */}
       <section className="relative overflow-hidden border-b border-line">
         <div className="glow-gold pointer-events-none absolute inset-0" aria-hidden />
         <div
           className="grid-bg mask-fade pointer-events-none absolute inset-0"
           aria-hidden
         />
-        <div className="relative mx-auto max-w-3xl px-6 py-28 text-center">
+        <div className="relative mx-auto max-w-6xl px-6 py-24 md:py-32">
           <FadeUp>
-            <span className="eyebrow text-ink-muted">stop typing call notes</span>
-            <h2 className="display mt-5 text-4xl tracking-tight md:text-5xl">
+            <span className="eyebrow text-ink-muted">Stop typing call notes</span>
+            <h2 className="display mt-5 max-w-3xl text-[clamp(2.25rem,6vw,4.5rem)] leading-[0.95] tracking-tight">
               Your next call can{" "}
               <span className="italic text-accent">log itself.</span>
             </h2>
-            <p className="mx-auto mt-5 max-w-md text-ink-secondary">
+            <p className="mt-6 max-w-md text-ink-secondary">
               Connect once and every recorded call turns into clean CRM data —
               automatically, from here on.
             </p>
-            <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+            <div className="mt-8 flex flex-wrap items-center gap-3">
               <Button asChild variant="accent" size="lg">
                 <Link href="/auth">Start syncing free</Link>
               </Button>
@@ -402,7 +470,7 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* ── Footer ──────────────────────────────────────── */}
+      {/* ── Colophon ─────────────────────────────────────── */}
       <footer>
         <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-4 px-6 py-10 sm:flex-row sm:items-center">
           <span className="mono text-sm">

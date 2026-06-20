@@ -26,6 +26,9 @@ const PROVIDERS = [
 export default async function SettingsPage() {
   const { plan, connected } = await getAccountState();
   const planMeta = PLANS.find((p) => p.id === plan);
+  // HubSpot via a shared Private App token is managed for the whole workspace —
+  // it can't be connected or disconnected per-user.
+  const hubspotManaged = Boolean(process.env.HUBSPOT_PRIVATE_APP_TOKEN);
 
   return (
     <div>
@@ -45,6 +48,7 @@ export default async function SettingsPage() {
                 name={p.name}
                 description={p.description}
                 connected={connected[p.provider]}
+                managed={p.provider === "hubspot" && hubspotManaged}
               />
             ))}
           </div>

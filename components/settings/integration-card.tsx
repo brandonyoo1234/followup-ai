@@ -11,11 +11,14 @@ export function IntegrationCard({
   name,
   description,
   connected,
+  managed = false,
 }: {
   provider: IntegrationProvider;
   name: string;
   description: string;
   connected: boolean;
+  /** Workspace-managed (shared token) — connected, but not user-toggleable. */
+  managed?: boolean;
 }) {
   const [isConnected, setConnected] = useState(connected);
   const [busy, setBusy] = useState(false);
@@ -66,7 +69,9 @@ export function IntegrationCard({
         </div>
       </div>
 
-      {isConnected ? (
+      {managed ? (
+        <span className="mono text-xs text-ink-muted">Managed</span>
+      ) : isConnected ? (
         <Button variant="danger" size="sm" onClick={disconnect} disabled={busy}>
           {busy ? "…" : "Disconnect"}
         </Button>

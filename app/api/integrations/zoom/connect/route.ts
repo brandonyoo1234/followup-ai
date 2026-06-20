@@ -9,6 +9,12 @@ export async function GET() {
   } = await supabase.auth.getUser();
   if (!user) return NextResponse.redirect(new URL("/auth", appUrl()));
 
+  if (!process.env.ZOOM_CLIENT_ID) {
+    return NextResponse.redirect(
+      new URL("/settings?info=zoom-setup-required", appUrl()),
+    );
+  }
+
   const redirectUri = `${appUrl()}/api/integrations/zoom/callback`;
   const authorize = new URL("https://zoom.us/oauth/authorize");
   authorize.searchParams.set("response_type", "code");

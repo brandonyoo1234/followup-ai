@@ -24,7 +24,7 @@ function ConnectButton({ href, label }: { href: string; label: string }) {
   );
 }
 
-export function Wizard() {
+export function Wizard({ hubspotManaged = false }: { hubspotManaged?: boolean }) {
   const router = useRouter();
   const params = useSearchParams();
   const [step, setStep] = useState(1);
@@ -113,17 +113,30 @@ export function Wizard() {
             <div>
               <span className="badge text-ink-muted">// step 03 — crm</span>
               <h1 className="mono mt-4 text-2xl font-bold tracking-tighter">
-                Connect HubSpot.
+                {hubspotManaged ? "HubSpot is connected." : "Connect HubSpot."}
               </h1>
               <p className="mt-3 text-sm leading-relaxed text-ink-secondary">
-                This is where the structured data lands — contacts created,
-                notes attached, deals advanced. Automatically.
+                {hubspotManaged
+                  ? "Your workspace's HubSpot is already linked — contacts, notes, and deal updates from every call land there automatically."
+                  : "This is where the structured data lands — contacts created, notes attached, deals advanced. Automatically."}
               </p>
               <div className="mt-7">
-                <ConnectButton
-                  href="/api/integrations/hubspot/connect"
-                  label="HubSpot"
-                />
+                {hubspotManaged ? (
+                  <div className="flex items-center justify-between rounded-md border border-line bg-line/60 px-5 py-4">
+                    <span className="flex items-center gap-3">
+                      <span className="flex h-9 w-9 items-center justify-center rounded bg-background">
+                        <span className="mono text-sm font-bold">H</span>
+                      </span>
+                      <span className="text-sm font-medium">HubSpot</span>
+                    </span>
+                    <span className="badge text-success">[connected]</span>
+                  </div>
+                ) : (
+                  <ConnectButton
+                    href="/api/integrations/hubspot/connect"
+                    label="HubSpot"
+                  />
+                )}
               </div>
               <div className="mt-7 flex items-center justify-between">
                 <button
@@ -133,11 +146,11 @@ export function Wizard() {
                   ← Back
                 </button>
                 <Button
-                  variant="ghost"
+                  variant={hubspotManaged ? "accent" : "ghost"}
                   size="sm"
                   onClick={() => router.push("/dashboard")}
                 >
-                  Finish later →
+                  {hubspotManaged ? "Finish →" : "Finish later →"}
                 </Button>
               </div>
             </div>

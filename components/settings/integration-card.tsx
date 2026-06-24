@@ -70,7 +70,9 @@ export function IntegrationCard({
       </div>
 
       {managed ? (
-        <span className="mono text-xs text-ink-muted">Managed</span>
+        <span className="badge rounded border border-line px-2.5 py-1 text-ink-secondary">
+          Managed
+        </span>
       ) : isConnected ? (
         <Button variant="danger" size="sm" onClick={disconnect} disabled={busy}>
           {busy ? "…" : "Disconnect"}

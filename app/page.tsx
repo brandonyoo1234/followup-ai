@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
+import { LandingNav } from "@/components/landing/nav";
 import { LiveTerminal } from "@/components/landing/terminal";
 import { FadeUp, RevealOnScroll } from "@/components/motion";
 import { PLANS } from "@/lib/config";
@@ -126,27 +127,7 @@ export default function LandingPage() {
     <main className="min-h-screen">
       {/* ── Masthead ─────────────────────────────────────── */}
       <header className="sticky top-0 z-50 bg-background/85 backdrop-blur">
-        <nav className="border-b border-line">
-          <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-6">
-            <Link href="/" className="mono text-sm font-semibold tracking-tight">
-              followup<span className="text-accent">.ai</span>
-            </Link>
-            <div className="flex items-center gap-1">
-              <Button asChild variant="ghost" size="sm" className="hidden sm:inline-flex">
-                <a href="#how">How it works</a>
-              </Button>
-              <Button asChild variant="ghost" size="sm" className="hidden sm:inline-flex">
-                <a href="#pricing">Pricing</a>
-              </Button>
-              <Button asChild variant="ghost" size="sm">
-                <Link href="/auth">Sign in</Link>
-              </Button>
-              <Button asChild variant="accent" size="sm">
-                <Link href="/auth">Get started</Link>
-              </Button>
-            </div>
-          </div>
-        </nav>
+        <LandingNav />
         {/* kicker rule — the broadsheet strapline */}
         <div className="border-b border-line bg-surface/30">
           <div className="mx-auto flex max-w-6xl items-center gap-4 px-6 py-1.5">

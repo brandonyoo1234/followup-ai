@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import Link from "next/link";
 import type { MeetingDetail } from "@/lib/demo";
 import { StatusBadge, SyncBadge } from "@/components/ui/status-badge";
 import { TypeOn } from "@/components/dashboard/type-on";
@@ -121,7 +122,7 @@ export function CommandCenter({ meetings }: { meetings: MeetingDetail[] }) {
               ref={searchRef}
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search meetings…  ( / )"
+              placeholder="Search meetings…"
               className="mono h-full w-full bg-transparent text-xs text-ink outline-none placeholder:text-ink-muted"
             />
             <span className="mono shrink-0 text-xs text-ink-secondary">
@@ -224,9 +225,12 @@ function EmptyList({ hasMeetings }: { hasMeetings: boolean }) {
         {hasMeetings ? "// No matches" : "// No meetings synced yet"}
       </span>
       {!hasMeetings && (
-        <p className="max-w-[220px] text-xs leading-relaxed text-ink-muted">
-          Connect Zoom in Integrations — your next recorded call lands here
-          automatically.
+        <p className="max-w-[230px] text-xs leading-relaxed text-ink-muted">
+          Connect Zoom in{" "}
+          <Link href="/settings" className="text-accent hover:underline">
+            Integrations
+          </Link>{" "}
+          — your next recorded call lands here automatically.
         </p>
       )}
     </div>

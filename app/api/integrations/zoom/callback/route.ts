@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { createClient } from "@/lib/supabase/server";
+import { createAdminClient } from "@/lib/supabase/admin";
 import { exchangeZoomCode } from "@/lib/zoom/oauth";
 import { logError } from "@/lib/logger";
 
@@ -9,15 +9,20 @@ export const runtime = "nodejs";
 export async function GET(req: Request) {
   const url = new URL(req.url);
   const code = url.searchParams.get("code");
-  const state = url.searchParams.get("state");
+  const state = url.searchParams.get("state"); // state = user.id set during /connect
 
-  const supabase = createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  // The callback comes from Zoom's servers — no session cookies. Look up the
+  // user by the state param (their user id) using the admin client instead.
+  if (!code || !state) {
+    return NextResponse.redirect(new URL("/settings?error=zoom&reason=missing_params", url.origin));
+  }
 
-  if (!user || !code || state !== user.id) {
-    return NextResponse.redirect(new URL("/settings?error=zoom", url.origin));
+  const admin = createAdminClient();
+  const { data: userData, error: userErr } = await admin.auth.admin.getUserById(state);
+  const user = userData?.user ?? null;
+
+  if (userErr || !user) {
+    return NextResponse.redirect(new URL("/settings?error=zoom&reason=invalid_state", url.origin));
   }
 
   try {
@@ -38,7 +43,7 @@ export async function GET(req: Request) {
       /* non-fatal */
     }
 
-    await supabase.from("integrations").upsert(
+    await admin.from("integrations").upsert(
       {
         user_id: user.id,
         provider: "zoom",

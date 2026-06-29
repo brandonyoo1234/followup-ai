@@ -1,0 +1,26 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "followup-ai",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "dev", "--", "-p", "3100"],
+      "port": 3100,
+      "autoPort": true
+    },
+    {
+      "name": "followup-ai-prod",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "start", "--", "-p", "3101"],
+      "port": 3101,
+      "autoPort": true
+    },
+    {
+      "name": "followup-ai-demo",
+      "runtimeExecutable": "sh",
+      "runtimeArgs": ["-c", "NEXT_PUBLIC_SUPABASE_URL='' NEXT_PUBLIC_SUPABASE_ANON_KEY='' npm run dev -- -p 3102"],
+      "port": 3102,
+      "autoPort": true
+    }
+  ]
+}

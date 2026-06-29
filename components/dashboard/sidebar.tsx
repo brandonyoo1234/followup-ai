@@ -8,6 +8,9 @@ import { OPEN_EVENT } from "@/components/command-palette";
 
 const NAV = [
   { href: "/dashboard", label: "Meetings" },
+  { href: "/follow-ups", label: "Follow-ups" },
+  { href: "/contacts", label: "Contacts" },
+  { href: "/insights", label: "Insights" },
   { href: "/settings", label: "Integrations" },
 ];
 

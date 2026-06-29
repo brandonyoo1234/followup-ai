@@ -50,6 +50,9 @@ export function CommandPalette() {
   const commands = useMemo<Command[]>(
     () => [
       { id: "dashboard", label: "Go to Meetings", hint: "/dashboard", group: "Navigate", keywords: "command center calls", run: () => go("/dashboard") },
+      { id: "followups", label: "Go to Follow-ups", hint: "/follow-ups", group: "Navigate", keywords: "action items tasks due", run: () => go("/follow-ups") },
+      { id: "contacts", label: "Go to Contacts", hint: "/contacts", group: "Navigate", keywords: "people leads directory", run: () => go("/contacts") },
+      { id: "insights", label: "Go to Insights", hint: "/insights", group: "Navigate", keywords: "analytics stats metrics charts", run: () => go("/insights") },
       { id: "settings", label: "Go to Integrations", hint: "/settings", group: "Navigate", keywords: "zoom hubspot connect crm plan billing", run: () => go("/settings") },
       { id: "playground", label: "Open Extraction Playground", hint: "/playground", group: "Navigate", keywords: "ai claude test demo", run: () => go("/playground") },
       { id: "home", label: "View Landing Page", hint: "/", group: "Navigate", keywords: "marketing home", run: () => go("/") },

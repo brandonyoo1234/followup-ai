@@ -3,7 +3,14 @@ import { NextResponse, type NextRequest } from "next/server";
 
 type CookieToSet = { name: string; value: string; options: CookieOptions };
 
-const PROTECTED_PREFIXES = ["/dashboard", "/settings", "/onboarding"];
+const PROTECTED_PREFIXES = [
+  "/dashboard",
+  "/settings",
+  "/onboarding",
+  "/contacts",
+  "/follow-ups",
+  "/insights",
+];
 const AUTH_PATHS = ["/auth"];
 
 /**

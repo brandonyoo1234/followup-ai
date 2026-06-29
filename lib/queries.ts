@@ -8,6 +8,8 @@ import type {
   Plan,
   SyncRow,
   IntegrationProvider,
+  ExtractedActionItem,
+  DealStage,
 } from "@/lib/types";
 
 /** Meetings for the dashboard, joined with extraction + latest sync. */
@@ -108,5 +110,138 @@ export async function getAccountState(): Promise<AccountState> {
     email: profile?.email ?? user.email ?? "",
     plan: (profile?.plan as Plan) ?? "free",
     connected,
+  };
+}
+
+// ── Aggregations across all meetings (Contacts / Follow-ups / Insights) ──────
+// All of these build on getDashboardMeetings(), so they work the same in demo
+// mode and against live data.
+
+export interface AggregatedContact {
+  name: string;
+  email: string | null;
+  company: string | null;
+  title: string | null;
+  phone: string | null;
+  meetingCount: number;
+  lastSeen: string;
+}
+
+/** Every contact extracted across calls, deduped by email (or name). */
+export async function getContacts(): Promise<AggregatedContact[]> {
+  const meetings = await getDashboardMeetings();
+  const byKey = new Map<string, AggregatedContact>();
+
+  for (const m of meetings) {
+    if (!m.extraction) continue;
+    for (const c of m.extraction.contacts) {
+      const key = (c.email || c.name).trim().toLowerCase();
+      const existing = byKey.get(key);
+      if (existing) {
+        existing.meetingCount += 1;
+        if (m.meeting_at > existing.lastSeen) existing.lastSeen = m.meeting_at;
+        existing.email ??= c.email;
+        existing.company ??= c.company;
+        existing.title ??= c.title;
+        existing.phone ??= c.phone;
+      } else {
+        byKey.set(key, { ...c, meetingCount: 1, lastSeen: m.meeting_at });
+      }
+    }
+  }
+
+  return [...byKey.values()].sort((a, b) => b.lastSeen.localeCompare(a.lastSeen));
+}
+
+export interface AggregatedActionItem extends ExtractedActionItem {
+  meetingId: string;
+  meetingTitle: string;
+  meetingAt: string;
+}
+
+/** Every action item across calls, soonest due date first (undated last). */
+export async function getActionItems(): Promise<AggregatedActionItem[]> {
+  const meetings = await getDashboardMeetings();
+  const items: AggregatedActionItem[] = [];
+
+  for (const m of meetings) {
+    if (!m.extraction) continue;
+    for (const a of m.extraction.action_items) {
+      items.push({
+        ...a,
+        meetingId: m.id,
+        meetingTitle: m.title,
+        meetingAt: m.meeting_at,
+      });
+    }
+  }
+
+  return items.sort((a, b) => {
+    if (!a.due_date && !b.due_date) return 0;
+    if (!a.due_date) return 1;
+    if (!b.due_date) return -1;
+    return a.due_date.localeCompare(b.due_date);
+  });
+}
+
+export interface Insights {
+  totals: {
+    meetings: number;
+    synced: number;
+    contacts: number;
+    actionItems: number;
+  };
+  syncRate: number;
+  dealStages: { stage: DealStage; count: number }[];
+  byDay: { date: string; count: number }[];
+}
+
+const STAGE_ORDER: DealStage[] = [
+  "discovery",
+  "qualification",
+  "proposal",
+  "negotiation",
+  "closed",
+];
+
+/** Roll-up stats for the Insights page. */
+export async function getInsights(): Promise<Insights> {
+  const meetings = await getDashboardMeetings();
+
+  let synced = 0;
+  let contacts = 0;
+  let actionItems = 0;
+  const stageCounts = new Map<DealStage, number>();
+  const dayCounts = new Map<string, number>();
+
+  for (const m of meetings) {
+    if (m.status === "synced") synced += 1;
+    if (m.extraction) {
+      contacts += m.extraction.contacts.length;
+      actionItems += m.extraction.action_items.length;
+      const stage = m.extraction.deal_stage;
+      stageCounts.set(stage, (stageCounts.get(stage) ?? 0) + 1);
+    }
+    const day = (m.meeting_at || "").slice(0, 10);
+    if (day) dayCounts.set(day, (dayCounts.get(day) ?? 0) + 1);
+  }
+
+  // Last 14 days, oldest → newest, zero-filled.
+  const byDay: { date: string; count: number }[] = [];
+  for (let i = 13; i >= 0; i--) {
+    const d = new Date();
+    d.setDate(d.getDate() - i);
+    const key = d.toISOString().slice(0, 10);
+    byDay.push({ date: key, count: dayCounts.get(key) ?? 0 });
+  }
+
+  return {
+    totals: { meetings: meetings.length, synced, contacts, actionItems },
+    syncRate: meetings.length ? Math.round((synced / meetings.length) * 100) : 0,
+    dealStages: STAGE_ORDER.map((stage) => ({
+      stage,
+      count: stageCounts.get(stage) ?? 0,
+    })),
+    byDay,
   };
 }
